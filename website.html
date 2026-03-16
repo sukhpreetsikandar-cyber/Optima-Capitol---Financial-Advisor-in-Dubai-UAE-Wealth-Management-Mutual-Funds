@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Optima Capitol | Precision Wealth Management Dubai</title>
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#121212',
+                        gold: '#D4AF37',
+                        emerald: '#064E3B',
+                        'emerald-glow': '#10B981',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #121212;
+            color: #FFFFFF;
+            overflow-x: hidden;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .pillar-card:hover {
+            box-shadow: 0 0 40px rgba(16, 185, 129, 0.2);
+            border-color: rgba(16, 185, 129, 0.4);
+            transform: translateY(-8px);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Marquee Animation */
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: 200%;
+            animation: marquee 30s linear infinite;
+        }
+
+        /* Stacking Scroll logic - Modified for mobile */
+        @media (min-width: 768px) {
+            .stack-section {
+                position: sticky;
+                top: 15vh;
+            }
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(to right, #D4AF37, #F97316);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .cta-button {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-button::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
+            transition: 0.5s;
+        }
+        .cta-button:hover::after {
+            left: 100%;
+        }
+
+        .parallax-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #121212 100%);
+        }
+
+        .gold-orb {
+            position: absolute;
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(60px);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #121212;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <div class="parallax-bg">
+        <div class="gold-orb top-[-5%] left-[-5%] md:top-[-10%] md:left-[-10%] md:w-[400px] md:h-[400px]"></div>
+        <div class="gold-orb bottom-[-5%] right-[-5%] md:bottom-[-10%] md:right-[-10%] md:w-[400px] md:h-[400px]"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 px-4 md:px-6 py-6 md:py-8">
+        <div class="max-w-7xl mx-auto flex justify-between items-center glass rounded-full px-6 py-3 md:px-8 md:py-4">
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 md:w-8 md:h-8 bg-gold rounded-sm rotate-45"></div>
+                <span class="font-serif text-lg md:text-xl tracking-widest uppercase">Optima <span class="text-gold">Capitol</span></span>
+            </div>
+            <!-- Desktop Menu -->
+            <div class="hidden lg:flex gap-8 text-xs uppercase tracking-widest text-gray-400">
+                <a href="#" class="hover:text-gold transition-colors">Philosophy</a>
+                <a href="#" class="hover:text-gold transition-colors">Services</a>
+                <a href="#" class="hover:text-gold transition-colors">Insights</a>
+            </div>
+            <a href="#" class="text-[10px] md:text-xs uppercase tracking-tighter border border-gold/30 px-4 py-2 md:px-6 md:py-2 rounded-full hover:bg-gold hover:text-black transition-all">Portal</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section: Bento Box -->
+    <section class="min-h-screen pt-28 md:pt-32 pb-12 md:pb-20 px-4 md:px-6">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6">
+            
+            <!-- Headline Card -->
+            <div class="md:col-span-8 glass rounded-[1.5rem] md:rounded-[2.5rem] p-8 md:p-16 flex flex-col justify-center reveal">
+                <span class="text-gold uppercase tracking-[0.2em] md:tracking-[0.3em] text-[10px] md:text-sm mb-4 md:mb-6 block font-bold">Excellence in Asset Management</span>
+                <h1 class="font-serif text-3xl sm:text-4xl md:text-6xl lg:text-7xl leading-[1.1] mb-6 md:mb-8">
+                    Precision Wealth <br class="hidden sm:block"/> Management in the <br/> 
+                    <span class="italic text-gray-400">Heart of Dubai.</span>
+                </h1>
+                <p class="text-gray-400 text-base md:text-lg max-w-md mb-8 md:mb-10 leading-relaxed">
+                    Bespoke financial strategies for the global elite, executed with sovereign-grade security and institutional precision.
+                </p>
+                <div class="flex">
+                    <button class="cta-button w-full sm:w-auto bg-gold text-obsidian font-bold px-6 md:px-10 py-4 md:py-5 rounded-xl hover:scale-105 transition-transform uppercase tracking-widest text-[10px] md:text-sm">
+                        Schedule Private Consultation
+                    </button>
+                </div>
+            </div>
+
+            <!-- Visual Asset Card -->
+            <div class="md:col-span-4 glass rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden relative reveal h-[300px] md:h-auto" style="transition-delay: 0.2s;">
+                <div class="absolute inset-0 bg-gradient-to-b from-transparent to-obsidian/90 md:to-obsidian/80 z-10"></div>
+                <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&q=80&w=800" alt="Dubai Skyline" class="w-full h-full object-cover opacity-40 grayscale hover:scale-110 transition-transform duration-1000">
+                <div class="absolute bottom-6 left-6 md:bottom-8 md:left-8 z-20">
+                    <div class="flex items-center gap-1 md:gap-2 mb-1 md:mb-2">
+                        <div class="flex text-gold text-xs md:text-base">
+                            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                        </div>
+                        <span class="text-xs md:text-sm font-bold">5.0</span>
+                    </div>
+                    <p class="text-[8px] md:text-xs uppercase tracking-widest text-gray-300">Google Verified Rating</p>
+                </div>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="md:col-span-12 glass rounded-[1.5rem] md:rounded-[2.5rem] p-6 md:p-8 grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-4 items-center reveal" style="transition-delay: 0.4s;">
+                <div class="text-center px-4">
+                    <div class="text-gold font-serif text-2xl md:text-3xl mb-1">$4.2B+</div>
+                    <div class="text-[8px] md:text-[10px] uppercase tracking-widest text-gray-500 font-bold">Assets Managed</div>
+                </div>
+                <div class="hidden sm:block w-px h-10 md:h-12 bg-white/10 mx-auto"></div>
+                <div class="text-center px-4">
+                    <div class="text-gold font-serif text-2xl md:text-3xl mb-1">15+</div>
+                    <div class="text-[8px] md:text-[10px] uppercase tracking-widest text-gray-500 font-bold">Global Jurisdictions</div>
+                </div>
+                <div class="hidden sm:block w-px h-10 md:h-12 bg-white/10 mx-auto"></div>
+                <div class="text-center px-4">
+                    <div class="text-gold font-serif text-2xl md:text-3xl mb-1">98%</div>
+                    <div class="text-[8px] md:text-[10px] uppercase tracking-widest text-gray-500 font-bold">Client Retention</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Marquee -->
+    <section class="py-6 md:py-10 bg-white/5 border-y border-white/5 overflow-hidden">
+        <div class="animate-marquee items-center gap-12 md:gap-20 opacity-30 whitespace-nowrap">
+            <span class="font-serif text-xl md:text-2xl tracking-widest uppercase italic">Goldman Sachs</span>
+            <span class="font-serif text-xl md:text-2xl tracking-widest uppercase italic">J.P. Morgan</span>
+            <span class="font-serif text-xl md:text-2xl tracking-widest uppercase italic">Morgan Stanley</span>
+            <span class="font-serif text-xl md:text-2xl tracking-widest uppercase italic">BlackRock</span>
+            <span class="font-serif text-xl md:text-2xl tracking-widest uppercase italic">UBS</span>
+            <span class="font-serif text-xl md:text-2xl tracking-widest uppercase italic">HSBC Private Bank</span>
+            <!-- Duplicated for seamless loop -->
+            <span class="font-serif text-xl md:text-2xl tracking-widest uppercase italic">Goldman Sachs</span>
+            <span class="font-serif text-xl md:text-2xl tracking-widest uppercase italic">J.P. Morgan</span>
+            <span class="font-serif text-xl md:text-2xl tracking-widest uppercase italic">Morgan Stanley</span>
+            <span class="font-serif text-xl md:text-2xl tracking-widest uppercase italic">BlackRock</span>
+            <span class="font-serif text-xl md:text-2xl tracking-widest uppercase italic">UBS</span>
+            <span class="font-serif text-xl md:text-2xl tracking-widest uppercase italic">HSBC Private Bank</span>
+        </div>
+    </section>
+
+    <!-- Triple Pillar Section -->
+    <section class="py-20 md:py-32 px-4 md:px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12 md:mb-20 reveal">
+                <h2 class="font-serif text-3xl md:text-5xl mb-6">Our Core Specialties</h2>
+                <div class="w-16 md:w-20 h-1 bg-gold mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
+                <!-- Wealth Management -->
+                <div class="pillar-card glass rounded-3xl p-8 md:p-10 transition-all duration-500 flex flex-col h-full reveal">
+                    <div class="w-12 h-12 md:w-16 md:h-16 bg-emerald/30 border border-emerald-glow/30 rounded-2xl flex items-center justify-center mb-6 md:mb-8">
+                        <svg class="w-6 h-6 md:w-8 md:h-8 text-emerald-glow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                    </div>
+                    <h3 class="font-serif text-xl md:text-2xl mb-4">Wealth Management</h3>
+                    <p class="text-gray-400 text-sm md:text-base leading-relaxed mb-6 md:mb-8 flex-grow">Comprehensive estate planning and multi-generational wealth preservation tailored to High Net Worth Individuals.</p>
+                    <a href="#" class="text-gold text-[10px] md:text-xs uppercase tracking-[0.2em] font-bold group flex items-center gap-2">
+                        Explore Strategy 
+                        <span class="group-hover:translate-x-2 transition-transform">→</span>
+                    </a>
+                </div>
+
+                <!-- Mutual Funds -->
+                <div class="pillar-card glass rounded-3xl p-8 md:p-10 transition-all duration-500 flex flex-col h-full reveal" style="transition-delay: 0.1s;">
+                    <div class="w-12 h-12 md:w-16 md:h-16 bg-gold/10 border border-gold/30 rounded-2xl flex items-center justify-center mb-6 md:mb-8">
+                        <svg class="w-6 h-6 md:w-8 md:h-8 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                    </div>
+                    <h3 class="font-serif text-xl md:text-2xl mb-4">Mutual Funds</h3>
+                    <p class="text-gray-400 text-sm md:text-base leading-relaxed mb-6 md:mb-8 flex-grow">Curated access to top-tier international mutual funds and exclusive private equity vehicles otherwise inaccessible.</p>
+                    <a href="#" class="text-gold text-[10px] md:text-xs uppercase tracking-[0.2em] font-bold group flex items-center gap-2">
+                        View Portfolio 
+                        <span class="group-hover:translate-x-2 transition-transform">→</span>
+                    </a>
+                </div>
+
+                <!-- Capital Growth -->
+                <div class="pillar-card glass rounded-3xl p-8 md:p-10 transition-all duration-500 flex flex-col h-full reveal" style="transition-delay: 0.2s;">
+                    <div class="w-12 h-12 md:w-16 md:h-16 bg-emerald/30 border border-emerald-glow/30 rounded-2xl flex items-center justify-center mb-6 md:mb-8">
+                        <svg class="w-6 h-6 md:w-8 md:h-8 text-emerald-glow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                    </div>
+                    <h3 class="font-serif text-xl md:text-2xl mb-4">Capital Growth</h3>
+                    <p class="text-gray-400 text-sm md:text-base leading-relaxed mb-6 md:mb-8 flex-grow">Aggressive yet calculated capital appreciation strategies leveraging algorithmic trading and emerging market insights.</p>
+                    <a href="#" class="text-gold text-[10px] md:text-xs uppercase tracking-[0.2em] font-bold group flex items-center gap-2">
+                        Analyze Performance 
+                        <span class="group-hover:translate-x-2 transition-transform">→</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strategic Overview: Stacking Scroll -->
+    <section class="relative py-20 md:py-32 px-4 md:px-6 overflow-visible">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-12 md:mb-20 reveal">
+                <span class="text-gold uppercase tracking-[0.2em] md:tracking-[0.3em] text-[10px] md:text-sm block mb-4">The Optima Method</span>
+                <h2 class="font-serif text-3xl md:text-5xl">Our Financial Philosophy</h2>
+            </div>
+            
+            <div class="relative space-y-6 md:space-y-10 pb-20 md:pb-40">
+                <!-- Card 1 -->
+                <div class="stack-section glass rounded-[2rem] md:rounded-[3rem] p-8 md:p-20 shadow-2xl min-h-[50vh] md:h-[60vh] flex flex-col justify-center border-t-emerald/40 border-t-4">
+                    <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+                        <div>
+                            <div class="text-4xl md:text-6xl font-serif text-emerald/40 mb-4 md:mb-6">01</div>
+                            <h3 class="text-2xl md:text-4xl font-serif mb-4 md:mb-6">Radical Transparency</h3>
+                            <p class="text-gray-400 text-base md:text-lg leading-relaxed">
+                                We operate with an open-architecture model. Every fee, every trade, and every decision is documented and available for your review in real-time. No hidden agendas, only performance.
+                            </p>
+                        </div>
+                        <div class="hidden md:block">
+                            <div class="w-full h-64 bg-emerald/10 rounded-3xl border border-emerald/20 flex items-center justify-center">
+                                <span class="text-emerald-glow/40 font-serif italic text-xl">Governance & Disclosure</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="stack-section glass rounded-[2rem] md:rounded-[3rem] p-8 md:p-20 shadow-2xl min-h-[50vh] md:h-[60vh] flex flex-col justify-center border-t-gold/40 border-t-4 md:mt-10">
+                    <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+                        <div>
+                            <div class="text-4xl md:text-6xl font-serif text-gold/40 mb-4 md:mb-6">02</div>
+                            <h3 class="text-2xl md:text-4xl font-serif mb-4 md:mb-6">Risk Isometrics</h3>
+                            <p class="text-gray-400 text-base md:text-lg leading-relaxed">
+                                Our proprietary algorithms measure market volatility in real-time, allowing us to pivot asset allocations before systemic shifts impact your net worth. We don't just avoid risk; we manage it.
+                            </p>
+                        </div>
+                        <div class="hidden md:block">
+                            <div class="w-full h-64 bg-gold/5 rounded-3xl border border-gold/20 flex items-center justify-center">
+                                <span class="text-gold/40 font-serif italic text-xl">Real-Time Risk Analysis</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="stack-section glass rounded-[2rem] md:rounded-[3rem] p-8 md:p-20 shadow-2xl min-h-[50vh] md:h-[60vh] flex flex-col justify-center border-t-white/20 border-t-4 md:mt-20">
+                    <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+                        <div>
+                            <div class="text-4xl md:text-6xl font-serif text-gray-700 mb-4 md:mb-6">03</div>
+                            <h3 class="text-2xl md:text-4xl font-serif mb-4 md:mb-6">Sovereign Legacy</h3>
+                            <p class="text-gray-400 text-base md:text-lg leading-relaxed">
+                                We view wealth through the lens of centuries, not quarters. Our Dubai-based hub provides the geopolitical stability and tax-efficient environment necessary for long-term legacy building.
+                            </p>
+                        </div>
+                        <div class="hidden md:block">
+                            <div class="w-full h-64 bg-white/5 rounded-3xl border border-white/10 flex items-center justify-center">
+                                <span class="text-white/20 font-serif italic text-xl">Generational Stewardship</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-white/5 pt-16 md:pt-24 pb-8 md:pb-12 px-4 md:px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-12 mb-16 md:mb-20">
+                <div class="sm:col-span-2">
+                    <div class="flex items-center gap-2 mb-6 md:mb-8">
+                        <div class="w-8 h-8 md:w-10 md:h-10 bg-gold rounded-sm rotate-45"></div>
+                        <span class="font-serif text-xl md:text-2xl tracking-widest uppercase">Optima <span class="text-gold">Capitol</span></span>
+                    </div>
+                    <p class="text-gray-500 max-w-sm mb-6 md:mb-8 text-sm md:text-base">
+                        Regulated by the Dubai Financial Services Authority (DFSA). Licensed for Institutional Grade Asset Management.
+                    </p>
+                    <div class="flex gap-6">
+                        <a href="#" class="text-gray-400 hover:text-gold transition-colors text-xs uppercase tracking-widest">LinkedIn</a>
+                        <a href="#" class="text-gray-400 hover:text-gold transition-colors text-xs uppercase tracking-widest">Bloomberg</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold uppercase tracking-widest text-[10px] md:text-xs mb-6 md:mb-8 text-gold">Dubai Office</h4>
+                    <address class="text-gray-500 not-italic leading-relaxed text-sm">
+                        Level 42, ICD Brookfield Place<br/>
+                        DIFC, Dubai<br/>
+                        United Arab Emirates<br/>
+                        <span class="block mt-4 text-white">+971 4 888 0000</span>
+                    </address>
+                </div>
+                <div>
+                    <h4 class="font-bold uppercase tracking-widest text-[10px] md:text-xs mb-6 md:mb-8 text-gold">Legal</h4>
+                    <ul class="text-gray-500 space-y-3 md:space-y-4 text-sm">
+                        <li><a href="#" class="hover:text-white transition-colors">Regulatory Disclosure</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Terms of Engagement</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/5 pt-10 md:pt-12 flex flex-col lg:flex-row justify-between items-center gap-6 text-[8px] md:text-[10px] uppercase tracking-[0.2em] text-gray-600 font-bold text-center">
+                <div>&copy; 2024 Optima Capitol Limited. All rights reserved.</div>
+                <div class="flex flex-wrap justify-center gap-4 md:gap-8">
+                    <span>Institutional Grade</span>
+                    <span>DFSA Regulated</span>
+                    <span>PCI Compliant</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Reveal on scroll logic
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Subtle Parallax effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const orbs = document.querySelectorAll('.gold-orb');
+            
+            if (window.innerWidth > 768) {
+                orbs[0].style.transform = `translateY(${scrolled * 0.2}px)`;
+                orbs[1].style.transform = `translateY(-${scrolled * 0.15}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
